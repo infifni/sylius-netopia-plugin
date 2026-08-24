@@ -1,0 +1,14 @@
+infifni_sylius_netopia:
+    ui:
+        pos_signature: Semnătură POS
+        api_key: Cheie API
+        public_key: Cheie publică (verificare IPN)
+        public_key_help: 'Conținut PEM, PEM codificat base64 sau cale absolută către fișierul .pem/.cer furnizat de NETOPIA.'
+        private_key: Cheie privată
+        private_key_help: 'Nefolosită de fluxul v2 cu cardul; stocată pentru completitudine.'
+        environment: Mediu
+        environment_from_env: 'Moștenit din variabila de mediu NETOPIA_LIVE'
+        environment_sandbox: Sandbox
+        environment_live: Producție
+        env_fallback_help: 'Lasă gol pentru a folosi variabila de mediu NETOPIA_*.'
+        credentials_notice: 'Câmpurile lăsate goale folosesc variabilele de mediu NETOPIA_POS_SIGNATURE, NETOPIA_API_KEY, NETOPIA_PUBLIC_KEY, NETOPIA_PRIVATE_KEY și NETOPIA_LIVE.'

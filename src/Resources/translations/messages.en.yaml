@@ -1,0 +1,14 @@
+infifni_sylius_netopia:
+    ui:
+        pos_signature: POS signature
+        api_key: API key
+        public_key: Public key (IPN verification)
+        public_key_help: 'PEM content, base64-encoded PEM, or an absolute path to the .pem/.cer file provided by NETOPIA.'
+        private_key: Private key
+        private_key_help: 'Not used by the v2 card flow; stored for completeness.'
+        environment: Environment
+        environment_from_env: 'Inherit from NETOPIA_LIVE env var'
+        environment_sandbox: Sandbox
+        environment_live: Live
+        env_fallback_help: 'Leave empty to use the NETOPIA_* environment variable.'
+        credentials_notice: 'Fields left empty fall back to the NETOPIA_POS_SIGNATURE, NETOPIA_API_KEY, NETOPIA_PUBLIC_KEY, NETOPIA_PRIVATE_KEY and NETOPIA_LIVE environment variables.'

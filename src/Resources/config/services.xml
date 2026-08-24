@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<container
+    xmlns="http://symfony.com/schema/dic/services"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd"
+>
+    <services>
+        <!-- Services referenced from the Payum gateway config as '@id' strings
+             must be public: ContainerAwareCoreGatewayFactory fetches them with
+             $container->get() at gateway build time. -->
+
+        <service id="infifni_netopia.http_client" class="Symfony\Contracts\HttpClient\HttpClientInterface" public="true">
+            <factory class="Symfony\Component\HttpClient\HttpClient" method="create" />
+        </service>
+
+        <service id="infifni_netopia.env_credentials" class="Infifni\SyliusNetopiaPlugin\Api\NetopiaEnvCredentials" public="true">
+            <argument>%netopia.pos_signature%</argument>
+            <argument>%netopia.api_key%</argument>
+            <argument>%netopia.public_key%</argument>
+            <argument>%netopia.private_key%</argument>
+            <argument>%netopia.is_live%</argument>
+        </service>
+
+        <service id="infifni_netopia.payum.action.notify" class="Infifni\SyliusNetopiaPlugin\Payum\Action\NotifyAction" public="true">
+            <argument type="service" id="request_stack" />
+        </service>
+
+        <service id="infifni_netopia.payum.gateway_factory" class="Infifni\SyliusNetopiaPlugin\Payum\NetopiaGatewayFactory" />
+
+        <service id="infifni_netopia.payum.gateway_factory_builder" class="Payum\Core\Bridge\Symfony\Builder\GatewayFactoryBuilder">
+            <argument>Infifni\SyliusNetopiaPlugin\Payum\NetopiaGatewayFactory</argument>
+            <tag name="payum.gateway_factory_builder" factory="netopia" />
+        </service>
+
+        <service id="infifni_netopia.form.type.gateway_configuration" class="Infifni\SyliusNetopiaPlugin\Form\Type\NetopiaGatewayConfigurationType">
+            <tag name="sylius.gateway_configuration_type" type="netopia" label="NETOPIA Payments" />
+            <tag name="form.type" />
+        </service>
+
+        <service id="infifni_netopia.command.install_payment_method" class="Infifni\SyliusNetopiaPlugin\Command\InstallPaymentMethodCommand">
+            <argument type="service" id="sylius.repository.payment_method" />
+            <argument type="service" id="sylius.factory.payment_method" />
+            <argument type="service" id="sylius.factory.gateway_config" />
+            <argument type="service" id="sylius.repository.channel" />
+            <argument type="service" id="doctrine.orm.entity_manager" />
+            <tag name="console.command" />
+        </service>
+    </services>
+</container>

@@ -1,0 +1,12 @@
+{% set form = hookable_metadata.context.form.gatewayConfig.config %}
+
+<div class="col-12">
+    <div class="alert alert-info" role="alert">
+        {{ 'infifni_sylius_netopia.ui.credentials_notice'|trans }}
+    </div>
+    {{ form_row(form.pos_signature) }}
+    {{ form_row(form.api_key) }}
+    {{ form_row(form.public_key) }}
+    {{ form_row(form.private_key) }}
+    {{ form_row(form.is_live) }}
+</div>

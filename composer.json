@@ -1,0 +1,38 @@
+{
+    "name": "infifni/sylius-netopia-plugin",
+    "type": "sylius-plugin",
+    "description": "Sylius integration with NETOPIA Payments (netopia-payments.com) - hosted card payments via the v2 API (payment/card/start), JWT-verified IPN, payment status sync.",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "sylius/sylius": "^2.2",
+        "symfony/framework-bundle": "^7.4",
+        "symfony/http-client": "^7.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0",
+        "symfony/phpunit-bridge": "^7.4",
+        "symfony/config": "^7.4",
+        "symfony/dependency-injection": "^7.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Infifni\\SyliusNetopiaPlugin\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Infifni\\SyliusNetopiaPlugin\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/phpunit --colors=always"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1-dev"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
